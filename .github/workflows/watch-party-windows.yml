@@ -1,0 +1,67 @@
+name: Watch Party Windows build
+on:
+  push:
+    branches: [codex/watch-party]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  relay-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test extras/watchparty/relay/test/relay.test.js
+  windows-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    container:
+      image: registry.videolan.org/vlc-debian-win64-posix:20261109074440
+      options: --user 0
+    env:
+      JOBS: '4'
+      VLC_SOURCE_DIR: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Configure Git source access
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Select upstream prebuilt dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          contrib_sha=$(extras/ci/get-contrib-sha.sh win64)
+          url="https://artifacts.videolan.org/vlc/win64/vlc-contrib-x86_64-w64-mingw32-${contrib_sha}.tar.zst"
+          if curl --fail --head --location "$url"; then
+            echo "VLC_PREBUILT_CONTRIBS_URL=$url" >> "$GITHUB_ENV"
+          else
+            echo "Upstream prebuilt unavailable; the build script will compile dependencies."
+          fi
+      - name: Compile VLC and create unsigned Windows packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          extras/package/win32/build.sh -a x86_64 -p -i u 2>&1 | tee windows-build.log
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-logs
+          path: |
+            windows-build.log
+            win64/config.log
+            contrib/win64/config.log
+          if-no-files-found: warn
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: vlc-watch-party-windows-x64
+          path: |
+            win64/vlc-*.exe
+            win64/vlc-*.msi
+            win64/vlc-*.zip
+            win64/vlc-*.7z
+          if-no-files-found: error
