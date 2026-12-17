@@ -127,6 +127,7 @@ libqt_plugin_la_SOURCES = \
 	dialogs/fingerprint/fingerprintdialog.hpp \
 	dialogs/firstrun/firstrunwizard.cpp dialogs/firstrun/firstrunwizard.hpp \
 	dialogs/gototime/gototime.cpp dialogs/gototime/gototime.hpp \
+	dialogs/watchparty/watchparty.cpp dialogs/watchparty/watchparty.hpp \
 	dialogs/help/aboutmodel.hpp \
 	dialogs/help/help.cpp dialogs/help/help.hpp \
 	dialogs/mediainfo/info_panels.cpp dialogs/mediainfo/info_panels.hpp \
@@ -427,6 +428,7 @@ nodist_libqt_plugin_la_SOURCES = \
 	dialogs/fingerprint/fingerprintdialog.moc.cpp \
 	dialogs/firstrun/firstrunwizard.moc.cpp \
 	dialogs/gototime/gototime.moc.cpp \
+	dialogs/watchparty/watchparty.moc.cpp \
 	dialogs/help/aboutmodel.moc.cpp \
 	dialogs/help/help.moc.cpp \
 	dialogs/mediainfo/info_panels.moc.cpp \

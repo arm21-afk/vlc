@@ -52,6 +52,7 @@
 #include "dialogs/open/openurl.hpp"
 #include "dialogs/help/help.hpp"
 #include "dialogs/gototime/gototime.hpp"
+#include "dialogs/watchparty/watchparty.hpp"
 #include "dialogs/podcast/podcast_configuration.hpp"
 #include "dialogs/plugins/plugins.hpp"
 #include "dialogs/epg/epg.hpp"
@@ -341,6 +342,11 @@ void DialogsProvider::messagesDialog(int page)
 void DialogsProvider::gotoTimeDialog()
 {
     toggleDialogVisible(m_gotoTimeDialog);
+}
+
+void DialogsProvider::watchPartyDialog()
+{
+    toggleDialogVisible(m_watchPartyDialog);
 }
 
 #ifdef ENABLE_VLM

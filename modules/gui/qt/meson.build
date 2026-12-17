@@ -14,7 +14,7 @@ qt_link_args = [gc_sections_linkargs]
 qt6_dep = dependency('qt6',
     version: '>=6.8',
     modules: [
-        'Core', 'Gui', 'Widgets', 'Qml',
+        'Core', 'Gui', 'Widgets', 'Qml', 'Network',
         'Quick', 'QuickControls2'
         ],
     private_headers: true,
@@ -45,6 +45,7 @@ moc_headers = files(
     'dialogs/fingerprint/fingerprintdialog.hpp',
     'dialogs/firstrun/firstrunwizard.hpp',
     'dialogs/gototime/gototime.hpp',
+    'dialogs/watchparty/watchparty.hpp',
     'dialogs/help/aboutmodel.hpp',
     'dialogs/help/help.hpp',
     'dialogs/mediainfo/info_panels.hpp',
@@ -237,6 +238,7 @@ qt_plugin_sources = files(
     'dialogs/firstrun/firstrunwizard.cpp',
     'dialogs/firstrun/firstrunwizard.hpp',
     'dialogs/gototime/gototime.cpp',
+    'dialogs/watchparty/watchparty.cpp',
     'dialogs/gototime/gototime.hpp',
     'dialogs/help/aboutmodel.hpp',
     'dialogs/help/help.cpp',

@@ -81,6 +81,7 @@ class FirstRunWizard;
 class ExtendedDialog;
 class MessagesDialog;
 class GotoTimeDialog;
+class WatchPartyDialog;
 class VLMDialog;
 class HelpDialog;
 class AboutDialog;
@@ -173,6 +174,7 @@ private:
     std::unique_ptr<ExtendedDialog> m_extendedDialog;
     std::unique_ptr<MessagesDialog> m_messagesDialog;
     std::unique_ptr<GotoTimeDialog> m_gotoTimeDialog;
+    std::unique_ptr<WatchPartyDialog> m_watchPartyDialog;
     std::unique_ptr<VLMDialog> m_vlmDialog;
     std::unique_ptr<HelpDialog> m_helpDialog;
     std::unique_ptr<AboutDialog> m_aboutDialog;
@@ -226,6 +228,7 @@ public slots:
 #endif
     void aboutDialog();
     void gotoTimeDialog();
+    void watchPartyDialog();
     void podcastConfigureDialog();
     void pluginDialog();
     void epgDialog();

@@ -238,6 +238,8 @@ void VLCMenuBar::FileMenu(qt_intf_t *p_intf, QMenu *menu)
  **/
 void VLCMenuBar::ToolsMenu( qt_intf_t *p_intf, QMenu *menu )
 {
+    addDPStaticEntry( menu, qtr( "&Watch Party" ), "",
+            &DialogsProvider::watchPartyDialog, "" );
     addDPStaticEntry( menu, qtr( "&Effects and Filters"), ":/menu/ic_fluent_options.svg",
             &DialogsProvider::extendedDialog, "Ctrl+E" );
 
