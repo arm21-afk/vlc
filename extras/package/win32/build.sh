@@ -509,6 +509,11 @@ if [ -n "$PREBUILT_FAILED" ]; then
     fi
 else
     make -j$JOBS tools
+    # Older upstream prebuilts omit Qt Network. Refresh Qt when reusing those
+    # packages for a Watch Party build, retaining the other prebuilt libraries.
+    if [ -z "$DISABLEGUI" ] && [ ! -f "$CONTRIB_DIR/lib/libQt6Network.a" ]; then
+        make -j$JOBS .qt
+    fi
 fi
 cd "$BUILD_PATH"
 

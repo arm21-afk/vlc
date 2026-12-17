@@ -29,11 +29,20 @@ jobs:
           fetch-depth: 0
       - name: Configure Git source access
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/cache/restore@v4
+        id: dependencies
+        with:
+          path: |
+            contrib/contrib-win64
+            contrib/x86_64-w64-mingw32
+            extras/tools/build
+          key: win64-network-v1-${{ hashFiles('contrib/src/qt/rules.mak') }}
       - name: Select upstream prebuilt dependencies
         shell: bash
         run: |
           set -euo pipefail
-          contrib_sha=$(extras/ci/get-contrib-sha.sh win64)
+          # Start from the upstream dependency snapshot, then rebuild Qt Network.
+          contrib_sha=5532c4f0ee9943939fad3d0001e6529d91aa664b
           url="https://artifacts.videolan.org/vlc/win64/vlc-contrib-x86_64-w64-mingw32-${contrib_sha}.tar.zst"
           if curl --fail --head --location "$url"; then
             echo "VLC_PREBUILT_CONTRIBS_URL=$url" >> "$GITHUB_ENV"
@@ -42,9 +51,21 @@ jobs:
           fi
       - name: Compile VLC and create unsigned Windows packages
         shell: bash
+        env:
+          DEPENDENCIES_CACHED: ${{ steps.dependencies.outputs.cache-hit }}
         run: |
           set -euo pipefail
-          extras/package/win32/build.sh -a x86_64 -p -i u 2>&1 | tee windows-build.log
+          prebuilt=-p
+          if [ "$DEPENDENCIES_CACHED" = true ]; then prebuilt=; fi
+          extras/package/win32/build.sh -a x86_64 $prebuilt -i u 2>&1 | tee windows-build.log
+      - uses: actions/cache/save@v4
+        if: always() && steps.dependencies.outputs.cache-hit != 'true'
+        with:
+          path: |
+            contrib/contrib-win64
+            contrib/x86_64-w64-mingw32
+            extras/tools/build
+          key: win64-network-v1-${{ hashFiles('contrib/src/qt/rules.mak') }}
       - name: Upload build logs
         if: always()
         uses: actions/upload-artifact@v4
